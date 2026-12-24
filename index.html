@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpace | Study Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h1>StudySpace ♡</h1>
+            <p>Plan • Study • Achieve</p>
+
+            <nav>
+                <a href="#">🏠 Dashboard</a>
+                <a href="#">📝 My Tasks</a>
+                <a href="#">📅 Timetable</a>
+                <a href="#">⏰ Study Timer</a>
+                <a href="#">📊 Progress</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN DASHBOARD -->
+        <main>
+
+            <section class="welcome">
+                <h2>Hey, welcome back! ✨</h2>
+                <p>Ready to make today productive?</p>
+            </section>
+
+            <!-- TASKS -->
+            <section class="tasks">
+                <h2>My Daily Tasks 📚</h2>
+
+                <div class="add-task">
+                    <input type="text" id="taskInput"
+                        placeholder="Enter a new task...">
+                    <button onclick="addTask()">Add +</button>
+                </div>
+
+                <div id="taskList">
+
+                    <div class="task">
+                        <input type="checkbox" class="task-check">
+                        <label>Study Mathematics</label>
+                        <button class="delete-btn"
+                            onclick="this.parentElement.remove(); updateProgress();">×</button>
+                    </div>
+
+                    <div class="task">
+                        <input type="checkbox" class="task-check">
+                        <label>Revise Physics</label>
+                        <button class="delete-btn"
+                            onclick="this.parentElement.remove(); updateProgress();">×</button>
+                    </div>
+
+                    <div class="task">
+                        <input type="checkbox" class="task-check">
+                        <label>Practice Python</label>
+                        <button class="delete-btn"
+                            onclick="this.parentElement.remove(); updateProgress();">×</button>
+                    </div>
+
+                </div>
+
+                <p id="progress">0% completed</p>
+            </section>
+
+            <!-- MOTIVATION -->
+            
+<section class="timer">
+    <h2>Study Timer ⏰</h2>
+
+    <p id="timerDisplay">25:00</p>
+
+    <div class="timer-buttons">
+        <button onclick="startTimer()">Start</button>
+        <button onclick="pauseTimer()">Pause</button>
+        <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <p id="timerStatus">Time to focus! ✨</p>
+</section>
+
+<section class="timetable">
+    <h2>My Weekly Timetable 📅</h2>
+
+    <div class="timetable-inputs">
+        <input type="text" id="subjectInput" placeholder="Enter subject">
+
+        <select id="dayInput">
+            <option value="">Choose a day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+            <option>Sunday</option>
+        </select>
+
+        <input type="time" id="timeInput">
+        <button onclick="addSchedule()">Add +</button>
+    </div>
+
+    <div id="scheduleList"></div>
+</section>
+
+<section class="progress-card">
+    <h2>My Progress 📊</h2>
+
+    <div class="progress-stats">
+        <div>
+            <h3 id="totalTasks">0</h3>
+            <p>Total Tasks</p>
+        </div>
+
+        <div>
+            <h3 id="completedTasks">0</h3>
+            <p>Completed</p>
+        </div>
+
+        <div>
+            <h3 id="pendingTasks">0</h3>
+            <p>Pending</p>
+        </div>
+    </div>
+
+    <p>Daily Goal</p>
+
+    <div class="progress-bar">
+        <div id="progressFill"></div>
+    </div>
+
+    <p id="progressMessage">Start completing your tasks! ✨</p>
+</section>
+
+<!-- KAWAII PET GARDEN -->
+<section class="pet-garden">
+
+    <h2>My Little Pet Garden 🌷</h2>
+    <p class="garden-subtitle">
+        Take a little break and spend time with your pets!
+    </p>
+
+    <div class="pet-points">
+        ⭐ My Pet Points: <span id="petPoints">0</span>
+    </div>
+
+    <div class="pet-container">
+
+        <div class="pet-card" id="bunnyCard">
+            <div class="pet-character" id="bunny">🐰</div>
+            <h3>Mochi</h3>
+            <p>The Happy Bunny</p>
+            <button onclick="selectPet('Mochi', '🐰')">
+                Select Mochi
+            </button>
+        </div>
+
+        <div class="pet-card" id="catCard">
+            <div class="pet-character" id="cat">🐱</div>
+            <h3>Mimi</h3>
+            <p>The Sleepy Cat</p>
+            <button onclick="selectPet('Mimi', '🐱')">
+                Select Mimi
+            </button>
+        </div>
+
+        <div class="pet-card" id="duckCard">
+            <div class="pet-character" id="duck">🐥</div>
+            <h3>Pudding</h3>
+            <p>The Cheerful Duck</p>
+            <button onclick="selectPet('Pudding', '🐥')">
+                Select Pudding
+            </button>
+        </div>
+
+    </div>
+
+    <div class="pet-interaction">
+
+        <h3 id="selectedPet">Choose your pet! ♡</h3>
+
+        <p id="petMessage">
+            Your little friends are waiting for you!
+        </p>
+
+        <div class="pet-actions">
+            <button onclick="petAnimal()">♡ Pet</button>
+            <button onclick="feedAnimal()">🍓 Feed</button>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MOVING PET COMPANION -->
+<div id="walkingPet" title="Drag me around!" style="display: none;">
+    🐰
+</div>
+
+
+        </main>
+
+    </div>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
